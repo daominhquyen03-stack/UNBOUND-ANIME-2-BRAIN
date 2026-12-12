@@ -1,225 +1,492 @@
-HANDOVER — UNBOUND ANIME 2
+DEVELOPMENT ROADMAP — UNBOUND ANIME 2
 
-1. PURPOSE OF THIS DOCUMENT
+1. ROADMAP PURPOSE
 
-This document explains how a new AI assistant or implementation tool should receive, understand, and continue the UNBOUND ANIME 2 project.
+This document defines the development direction and major stages of UNBOUND ANIME 2.
 
-It is a handover guide, not permission to change approved project decisions.
+The roadmap helps the project owner, AI assistants, and implementation tools understand:
 
-The project owner retains final decision authority.
+- What the project is building.
+- Which development stage is currently being worked on.
+- What each stage is expected to deliver.
+- Which systems depend on earlier stages.
+- What must be tested before a stage is considered complete.
 
-2. PROJECT IDENTITY
+The project owner has final authority over all roadmap changes.
 
-Project: UNBOUND ANIME 2
-Type: 3D Open-World Anime Action RPG
-Primary Platform: Android Mobile (Landscape)
-Additional Platform: Desktop Browser
-Engine / Technology Direction: Three.js and HTML
-Status: IN PROGRESS
+2. DEVELOPMENT PRINCIPLES
 
-UNBOUND ANIME 2 is a standalone project. Do not confuse it with the older One Piece Fruit project.
+All development stages must follow these principles:
 
-3. DOCUMENTATION TO READ FIRST
+1. Preserve existing working systems.
+2. Modify the current project instead of rebuilding it from scratch without approval.
+3. Develop reusable and modular systems.
+4. Keep the 17 Anime worlds independent.
+5. Avoid loading all world resources simultaneously.
+6. Separate gameplay data from core code whenever practical.
+7. Prioritize Android landscape usability and performance.
+8. Do not mark features complete without implementation evidence or testing.
+9. Record important approved decisions in the project documentation.
 
-Before proposing changes or implementing features, read these files in order:
+3. STAGE OVERVIEW
 
-1. "README.md" — repository introduction.
-2. "README_AI.md" — instructions for AI assistants.
-3. "CURRENT_STATE.md" — latest recorded project state.
-4. "00_CORE/PROJECT_OVERVIEW.md" — complete project vision and systems.
-5. "01_ROADMAP/ROADMAP.md" — development stages and planned work.
-6. "06_TECHNICAL/TECHNICAL_PRINCIPLES.md" — technical rules.
-7. "08_DECISIONS/DECISION_LOG.md" — approved decisions.
-8. Relevant feature documents before working on those features.
+Stage| Main Focus| Recorded Status
+Stage 1| Initial foundation| Recorded as completed in project plan
+Stage 2| Initial core systems| Recorded as completed in project plan
+Stage 3| Core gameplay development| Recorded as completed in project plan
+Stage 4| Initial gameplay and interface foundation| Recorded as completed in project plan
+Stage 5| Character systems and collection| Planned / In Progress
+Stage 6| Central city and Nexus Arena| Planned
+Stage 7| Online systems and backend| Planned
+Stage 8| Visual quality and release preparation| Planned
 
-Do not rely on an old conversation summary when a newer repository document is available.
+Important: Stages 1–4 are recorded as completed in the project plan. This does not automatically prove that every feature is fully implemented, stable, or tested in the current game build. Verify against the latest source files and actual gameplay.
 
-4. CURRENT PROJECT DIRECTION
+---
 
-The game is planned around 17 separate Anime worlds:
+4. STAGE 1 — INITIAL PROJECT FOUNDATION
 
-- One Piece
-- Demon Slayer
-- Dragon Ball
-- Jujutsu Kaisen
-- Hunter x Hunter
-- Black Clover
-- Sword Art Online
-- Blue Lock
-- Kaiju No. 8
-- Solo Leveling
-- Chainsaw Man
-- Frieren: Beyond Journey's End
-- Death Note
-- JoJo's Bizarre Adventure
-- The Eminence in Shadow
-- Goblin Slayer
-- Sailor Moon
+Main objective
 
-Each world has independent content and progression. World resources should be loaded modularly rather than loading all worlds at once.
+Establish the initial project foundation and prepare the game structure for further development.
 
-The original player avatar can travel across worlds. Anime characters are normally restricted to their own franchise worlds, with Nexus Arena as the cross-franchise exception.
+General scope
 
-5. DEVELOPMENT APPROACH
+- Establish the initial game project.
+- Prepare the initial HTML and Three.js direction.
+- Establish the basic game structure.
+- Prepare the foundation for future gameplay systems.
 
-The project owner prefers a prompt-first workflow:
+Completion requirements
 
-1. Discuss and clarify the feature with the project owner.
-2. Prepare a detailed implementation prompt.
-3. Identify the correct development stage and relevant existing systems.
-4. The project owner reviews and approves the prompt.
-5. The implementation AI modifies the existing project files.
-6. The owner tests the result.
-7. Record confirmed changes in the project documentation.
+The initial project foundation should be usable as the starting point for later development.
 
-ChatGPT primarily acts as the design, planning, review, and prompt-writing partner.
+Recorded status: Completed in project plan. Actual implementation details must be verified against the source files.
 
-Arena.ai is used for prompt-based implementation with Three.js and HTML.
+5. STAGE 2 — CORE GAME STRUCTURE
 
-Claude may be used later for advanced graphics, models, and visual improvements.
+Main objective
 
-Do not assume that an AI assistant has direct access to Arena.ai or the user's local files.
+Establish the basic structure required for the open-world Anime RPG.
 
-6. DEVELOPMENT STAGES
+General scope
 
-Stages 1–4
+- Establish the main gameplay structure.
+- Prepare the player and world architecture.
+- Establish the direction for camera and movement systems.
+- Prepare the foundation for future combat and progression.
 
-These stages are recorded as completed in the project plan. Do not assume every feature is fully implemented or tested without checking the latest source files.
+Completion requirements
 
-Stage 5 — Character Systems and Collection
+The project should have a usable foundation that can be extended without replacing the entire architecture.
 
-The next major gameplay development focus is the character system.
+Recorded status: Completed in project plan. Actual implementation details must be verified against the source files.
 
-Priorities include:
+6. STAGE 3 — GAMEPLAY FOUNDATION
 
-- Character ownership and collection.
+Main objective
+
+Develop the initial playable gameplay foundation.
+
+General scope
+
+- Player movement and control.
+- Third-person camera direction.
+- Basic world interaction.
+- Initial combat foundation.
+- Preparation for further gameplay systems.
+
+Completion requirements
+
+The existing game should provide a foundation for more advanced gameplay development.
+
+Recorded status: Completed in project plan. Actual implementation details must be verified against the source files.
+
+7. STAGE 4 — INITIAL INTERFACE AND GAMEPLAY REFINEMENT
+
+Main objective
+
+Establish and refine the initial playable interface and gameplay foundation.
+
+Known interface and control requirements
+
+- Android landscape interface.
+- Third-person camera.
+- 360-degree horizontal camera rotation.
+- Vertical camera look.
+- Adjustable camera zoom.
+- Mobile joystick controls.
+- Compact HP and EXP bars near the top-right.
+- Small quest panel below the status bars.
+- Avoid large unnecessary blue interface panels.
+- Shift-lock button should replace the target-lock button according to the approved control direction.
+- Fix reversed horizontal and vertical joystick behavior if present.
+
+Completion requirements
+
+The initial interface and control foundation should be suitable for continuing into the next development stage.
+
+Recorded status: Completed in project plan. Individual requirements still need to be verified against the latest build.
+
+---
+
+8. STAGE 5 — CHARACTER SYSTEMS AND COLLECTION
+
+<badge color="success">Next major development focus</badge>
+
+Main objective
+
+Build the character system and collection architecture, using the One Piece world as the first fully developed Anime world.
+
+The architecture must be reusable for the remaining 16 worlds.
+
+8.1 Character ownership and collection
+
+Develop:
+
+- Character collection interface.
+- Character ownership data.
+- Character selection.
+- Character switching.
 - Character recruitment.
-- Character levels and stats.
-- Four unique skills per character.
+- Character-specific progression.
+
+The original player avatar must remain separate from collectible Anime characters.
+
+8.2 Character progression
+
+Develop:
+
+- Character levels.
+- Character stats.
+- Experience and progression.
+- Character-specific development.
+- Configurable stat data.
+
+8.3 Character combat
+
+Each character should support:
+
 - Character-specific normal attacks.
-- Skins and transformations.
-- Replaceable 3D character models.
-- One Piece as the first fully developed Anime world.
+- Four unique skills.
+- Individual skill animations.
+- Individual visual effects.
+- Damage configuration.
+- Cooldown configuration.
+- Range configuration.
+- Unlock requirements.
 
-The architecture should be reusable for the remaining Anime worlds.
+Normal attacks must reflect the character's actual abilities rather than using generic animations.
 
-Stage 6 — Central City and Nexus Arena
+8.4 Skin system
 
-Planned work includes:
+Develop a system where:
 
-- Central 3D city.
-- 17 world portals.
-- NPCs and services.
+- One character can own multiple skins.
+- Skins change appearance.
+- Skins do not increase stats by default.
+- The player can select owned skins.
+
+Skins must not be treated as separate collectible characters.
+
+8.5 Transformation system
+
+Develop transformations as states of the same character.
+
+The system must support:
+
+- Different forms.
+- Different appearances.
+- Different normal attacks.
+- Different skills.
+- Different animations and visual effects.
+- Different combat attributes.
+- Transformation resource costs.
+
+Preserve the two-part Nộ system:
+
+Nộ duy trì
+
+- Drains while transformed.
+- Cannot be replenished by damage dealt.
+- Automatically reverts when empty.
+- Supports manual reversion.
+
+Nộ tích lũy
+
+- Builds from damage dealt.
+- Remains separate from Nộ duy trì.
+- Can accumulate while the character is transformed.
+- Is stored for subsequent transformation use.
+
+Exact numerical balance remains undecided until further design and testing.
+
+8.6 Replaceable 3D character models
+
+Prepare the architecture to support replaceable:
+
+- GLB / GLTF character models.
+- Character rigs.
+- Animations.
+- Materials and textures.
+- Visual effects.
+
+Replacing a character model should not require rebuilding the entire character system.
+
+8.7 One Piece as the first complete world
+
+Use One Piece to validate the reusable character and world architecture.
+
+The first implementation should establish a reliable pattern that can later be adapted to the other Anime worlds.
+
+Stage 5 completion requirements
+
+- Character ownership and selection work.
+- Character progression data works.
+- Character-specific normal attacks work.
+- Four skills can be configured per character.
+- Skin selection works.
+- Transformation architecture works.
+- Character models can be replaced without rebuilding core systems.
+- One Piece provides a working example of the architecture.
+
+---
+
+9. STAGE 6 — CENTRAL CITY AND NEXUS ARENA
+
+Main objective
+
+Build the central 3D city connecting the Anime worlds and establish the Nexus Arena as a cross-franchise PvP and social area.
+
+9.1 Central city
+
+Develop:
+
+- Central city environment.
+- Seventeen Anime world portals.
+- NPCs.
+- Shops and services.
+- Training facilities.
 - Social meeting spaces.
-- Nexus Arena.
-- Initial 1v1 PvP system.
+- Access to Nexus Arena.
 
-Stage 7 — Online and Backend
+The central city must be a separate area from the individual Anime worlds.
 
-Planned work includes:
+9.2 World portals
 
-- Accounts.
+Each portal should connect to its corresponding Anime world.
+
+The portal system should support:
+
+- World selection.
+- World entry.
+- World exit.
+- Independent world loading.
+- Preservation of each world's progression.
+
+9.3 Nexus Arena
+
+Develop the cross-franchise arena where characters from different Anime worlds can fight.
+
+Initial priority:
+
+- 1v1 PvP.
+
+Future planned modes:
+
+- 2v2.
+- 3v3.
+- Team battles.
+- Player tournaments.
+
+The final PvP stat-balancing method remains undecided.
+
+9.4 Nexus Arena social systems
+
+Preserve these six approved activities:
+
+1. Watch live battles without participating.
+2. Organize player tournaments.
+3. Challenge friends.
+4. Showcase characters, outfits, and titles.
+5. Take photos.
+6. Meet players and find teammates.
+
+Additional planned systems may include:
+
+- Spectator areas.
+- Rankings and titles.
+- Player profiles.
+- Friend and team features.
+- Events.
+- Future guild systems.
+- Communication and safety controls.
+
+Stage 6 completion requirements
+
+- Central city is accessible.
+- World portals can connect to their respective worlds.
+- Nexus Arena can be entered.
+- Initial 1v1 arena architecture is established.
+- The social hub foundation is prepared.
+
+---
+
+10. STAGE 7 — ONLINE SYSTEMS AND BACKEND
+
+Main objective
+
+Develop real online functionality and persistent player data.
+
+Planned systems
+
+- Account registration and login.
+- Player profiles.
 - Cloud saves.
+- Cross-device save synchronization.
 - Friends.
 - Online status.
-- Multiplayer instances.
-- Co-op and communication systems.
+- Shared multiplayer instances.
+- Co-op gameplay.
+- Multiplayer communication.
+- Player interaction and social features.
 
-These features must not be described as operational until implemented and tested with a real backend.
+Technical requirements
 
-Stage 8 — Visual Quality and Release Preparation
+- Use a real backend.
+- Persist important player data.
+- Protect account information.
+- Handle connection failures.
+- Avoid losing player progress.
+- Test synchronization and multiplayer behavior.
 
-Planned work includes:
+Important rule
 
-- High-quality 3D models.
-- Rigging and animations.
-- Character and combat effects.
-- Environment improvements.
-- Lighting and weather.
-- Audio.
-- Mobile optimization.
+A user interface that looks like an online system is not proof of a working online system.
+
+Do not claim that accounts, multiplayer, cloud saves, or friends are operational until real backend functionality has been implemented and tested.
+
+Stage 7 completion requirements
+
+The online systems must work with real accounts, real persistent data, and tested multiplayer connections.
+
+---
+
+11. STAGE 8 — VISUAL QUALITY AND RELEASE PREPARATION
+
+Main objective
+
+Improve the game's visual quality, performance, content, and readiness for distribution.
+
+11.1 Character graphics
+
+- High-quality 3D Anime character models.
+- Accurate character proportions and appearance.
+- Character rigging.
+- Detailed animations.
+- Character-specific combat effects.
+- Transformation effects.
+
+11.2 World graphics
+
+- Detailed environments.
+- Better terrain and buildings.
+- Improved materials and textures.
+- Lighting.
+- Weather.
+- Environmental effects.
+- World atmosphere.
+
+11.3 Combat presentation
+
+- Improved skill effects.
+- Better impact effects.
+- Improved Boss animations.
+- Transformation presentation.
+- Better combat feedback.
+
+11.4 Audio
+
+- Background music.
+- Environment sounds.
+- Combat sounds.
+- Skill sounds.
+- Character voice and effects where appropriate.
+
+11.5 Optimization
+
+- Android performance optimization.
+- Memory management.
+- Resource loading optimization.
+- Reduce unnecessary draw calls.
+- Optimize 3D assets.
+- Improve loading times.
+- Test on real mobile devices.
+
+11.6 Release preparation
+
+- Final gameplay testing.
+- Interface testing.
+- Performance testing.
+- Bug fixing.
 - Android APK preparation.
+- Desktop browser compatibility testing where practical.
 
-7. IMPORTANT APPROVED REQUIREMENTS
+Stage 8 completion requirements
 
-The following requirements must be preserved:
+The game should reach the agreed visual and performance quality, pass the required tests, and be prepared for release on the intended platforms.
 
-- Android landscape gameplay.
-- Third-person camera with 360-degree horizontal rotation.
-- Vertical camera control and adjustable zoom.
-- Original player avatar separate from Anime characters.
-- Seventeen independent Anime worlds.
-- Independent progression for each world.
-- Character-specific normal attacks and four skills.
-- Transformations are states of the same character, not separate characters.
-- Two independent Nộ resources: Nộ duy trì and Nộ tích lũy.
-- Central city connecting the worlds.
-- Nexus Arena for cross-franchise PvP and social activities.
-- Modular architecture and replaceable 3D assets.
-- Preserve existing working code when modifying the game.
+---
 
-For exact details, consult "CURRENT_STATE.md" and "00_CORE/PROJECT_OVERVIEW.md".
+12. STAGE DEPENDENCIES
 
-8. UNDECIDED ITEMS
+The major development sequence is:
 
-Do not invent final decisions for unresolved topics.
+1. Initial foundation — Stages 1–4.
+2. Character systems and collection — Stage 5.
+3. Central city and Nexus Arena — Stage 6.
+4. Online systems and backend — Stage 7.
+5. Visual quality and release preparation — Stage 8.
 
-Examples include:
+Some work may overlap when approved, but later systems should respect the architecture and dependencies of earlier systems.
 
-- Exact transformation resource costs and balance values.
-- Final PvP stat-balancing method.
-- Detailed implementation of some online features.
-- Final content and technical specifications for every world.
+13. HOW TO MARK A STAGE COMPLETE
 
-Mark unresolved items as "UNDECIDED" and discuss them with the project owner.
+A stage must not be marked complete merely because:
 
-9. IMPLEMENTATION RULES
+- A prompt was written.
+- An AI said the work was completed.
+- A feature appears in the interface.
+- A code file was generated.
+- A system has not yet been tested.
 
-When working with existing game files:
+Before marking a stage or feature complete:
 
-1. Inspect the supplied source files before editing.
-2. Understand the current architecture and working systems.
-3. Modify the existing project rather than rebuilding it from scratch without approval.
-4. Do not remove working features unless explicitly approved.
-5. Avoid unnecessary changes outside the requested task.
-6. Keep character, world, skill, and progression data modular.
-7. Clearly report changed files and implemented features.
-8. Identify features that remain incomplete or untested.
-9. Do not claim successful implementation without evidence or testing.
+1. Check the actual source files.
+2. Confirm the requested feature exists.
+3. Run the game.
+4. Test the feature.
+5. Check for regressions in existing systems.
+6. Record remaining issues.
+7. Obtain project owner approval where required.
 
-10. COMMUNICATION WITH THE PROJECT OWNER
+Use the project status rules in "07_PROGRESS/STATUS_RULES.md".
 
-The project owner prefers collaborative discussion before implementation.
+14. ROADMAP CHANGE CONTROL
 
-AI assistants should:
+The roadmap can evolve as the project develops.
 
-- Explain technical concepts in understandable language.
-- Ask only necessary clarification questions.
-- Respect the owner's decisions.
-- Distinguish confirmed requirements from suggestions.
-- Provide detailed, ready-to-copy implementation prompts when requested.
-- Avoid making major design decisions independently.
+However:
 
-The project owner has final approval over all changes.
+- The project owner must approve major changes.
+- New features should be assigned to an appropriate stage.
+- Existing approved requirements must be preserved.
+- Unresolved decisions must remain marked as "UNDECIDED".
+- Completed work must be supported by implementation and testing evidence.
+- Important changes should be recorded in "08_DECISIONS/DECISION_LOG.md".
 
-11. HANDOVER CHECKLIST
+15. OVERALL ROADMAP GOAL
 
-Before continuing work, the receiving AI should:
+Develop UNBOUND ANIME 2 from its initial playable foundation into a modular 3D Anime open-world action RPG with 17 independent worlds, collectible characters, unique combat systems, transformations, a central city, cross-franchise PvP, social features, real online functionality, and high-quality graphics.
 
-- [ ] Read the required documentation.
-- [ ] Understand the 17-world structure.
-- [ ] Understand the character and transformation systems.
-- [ ] Understand the current development stage.
-- [ ] Identify confirmed decisions and undecided topics.
-- [ ] Check the latest source files before implementation.
-- [ ] Confirm the next task with the project owner.
-
-12. HANDOVER PRINCIPLE
-
-Continue from the latest confirmed project state.
-
-Preserve approved decisions, existing working systems, and the long-term vision of UNBOUND ANIME 2.
-
-Never silently replace the owner's design with a different concept.
-
-The project owner has final authority.
+The long-term goal is to expand the game without repeatedly rebuilding its core architecture.
